@@ -1,0 +1,37 @@
+type PendingTx {
+  hash: ID!
+  fromAddr: String!
+  toAddr: String
+  value: String!
+  gas: Int!
+  maxFeePerGas: Int
+  maxPriorityFeePerGas: Int
+  nonce: Int!
+  firstSeen: String!
+  lastSeen: String!
+  status: String!
+}
+
+type Inclusion {
+  hash: ID!
+  blockNumber: Int!
+  inclusionTs: String!
+  inclusionDelayMs: Int!
+}
+
+type GasSnapshot {
+  ts: String!
+  baseFee: String!
+  p50Tip: String!
+  p90Tip: String!
+}
+
+type Query {
+  pending(limit: Int, minValue: String, to: String): [PendingTx!]!
+  gas: GasSnapshot
+  inclusion(hash: ID!): Inclusion
+}
+
+type Subscription {
+  pendingTxUpdates: PendingTx!
+}
